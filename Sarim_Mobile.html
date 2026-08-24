@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SARIM MOBILE</title>
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: #131b2e;
+      --bg-card-hover: #1a243d;
+      --border-color: #232f48;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.25);
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-sub: #64748b;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 12px;
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* Header */
+    header { text-align: center; margin-bottom: 20px; }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(20px, 5vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .subtitle { color: var(--text-muted); font-size: 13px; max-width: 550px; margin: 0 auto; }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .stat-icon.warning { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .stat-icon.success { background: rgba(16, 185, 129, 0.15); color: var(--accent); }
+    .stat-val { font-size: 18px; font-weight: 700; color: #fff; }
+    .stat-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+    /* Controls */
+    .controls-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      min-width: 100%;
+    }
+    @media (min-width: 600px) {
+      .search-wrapper { min-width: 240px; }
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-sub);
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #0d1322;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-glow);
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    @media (min-width: 600px) {
+      .filter-actions { width: auto; }
+    }
+
+    .toggle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0d1322;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      user-select: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: #38bdf8;
+      flex: 1;
+      justify-content: center;
+    }
+    @media (min-width: 600px) { .toggle-badge { flex: initial; } }
+    .toggle-badge input[type="checkbox"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Low Stock Filter */
+    .stock-filter-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0d1322;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      flex: 1;
+      justify-content: space-between;
+    }
+    @media (min-width: 600px) { .stock-filter-box { flex: initial; } }
+    .stock-filter-box.hidden { display: none !important; }
+
+    .stock-filter-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .stock-filter-btn.active { color: #f87171; }
+    .stock-threshold-input {
+      width: 44px;
+      padding: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Brand Selection */
+    .brand-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+    }
+    .brand-pill {
+      background: #0d1322;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .brand-pill:hover { background: #1e293b; color: #fff; }
+    .brand-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .brand-pill.reset-pill { background: #1e293b; border-color: #3b82f6; }
+
+    /* Table & Container */
+    .table-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      background: #0e1526;
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 14px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border-color); font-size: 13px; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: var(--bg-card-hover); }
+
+    .model-name {
+      font-weight: 700;
+      color: #fff;
+      display: block;
+      font-size: 14px;
+    }
+    .code-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      background: #090d16;
+      padding: 3px 6px;
+      border-radius: 5px;
+      border: 1px solid #1e293b;
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .price-tag { font-weight: 700; color: var(--accent); font-size: 14px; white-space: nowrap; }
+    .rate-tag { color: var(--text-muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+    .dealer-rate-col { display: table-cell; }
+    .dealer-rate-col.hidden { display: none !important; }
+    .stock-col { display: table-cell; }
+    .stock-col.hidden { display: none !important; }
+
+    /* Stock Controller */
+    .stock-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #090d16;
+      padding: 3px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+    .stock-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border-color);
+      background: #1e293b;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.15s;
+    }
+    .stock-btn:hover { background: var(--primary); }
+    .stock-btn.sell:hover { background: var(--danger); }
+    .stock-value {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+    .stock-value.low { color: #f87171; }
+    .stock-value.good { color: #34d399; }
+
+    .state-box { text-align: center; padding: 40px 16px; color: var(--text-muted); }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(59, 130, 246, 0.2);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--primary);
+      padding: 10px 16px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      display: none;
+      z-index: 1000;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="badge-pill">
+        <i data-lucide="refresh-cw" style="width:12px; height:12px;"></i> Live Google Sheet Sync
+      </div>
+      <h1>Battery Rate & Stock Manager</h1>
+      <p class="subtitle">Search model name or battery code with instant real-time sync.</p>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i data-lucide="smartphone" style="width:18px; height:18px;"></i></div>
+        <div>
+          <div class="stat-val" id="totalModels">-</div>
+          <div class="stat-label">Total Models</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon success"><i data-lucide="package-check" style="width:18px; height:18px;"></i></div>
+        <div>
+          <div class="stat-val" id="totalInventoryStock">0</div>
+          <div class="stat-label">Total Stock</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon warning"><i data-lucide="alert-triangle" style="width:18px; height:18px;"></i></div>
+        <div>
+          <div class="stat-val" id="lowStockCount">0</div>
+          <div class="stat-label">Low Stock</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i data-lucide="filter" style="width:18px; height:18px;"></i></div>
+        <div>
+          <div class="stat-val" id="matchingCount">-</div>
+          <div class="stat-label">Filtered</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-card">
+      <div class="top-controls">
+        <div class="search-wrapper">
+          <i data-lucide="search" class="search-icon" style="width:16px; height:16px;"></i>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Search model or code (e.g. Poco F1, BN48, 11 Pro)..." 
+            oninput="applyFilter()"
+          />
+        </div>
+
+        <div class="filter-actions">
+          <!-- Toggle Dealer Rate ($) -->
+          <div class="toggle-badge" onclick="toggleRateColumn(event)">
+            <input type="checkbox" id="showRateCheckbox" checked />
+            <label for="showRateCheckbox">$ Rate</label>
+          </div>
+
+          <!-- Toggle Stock Column & Filter -->
+          <div class="toggle-badge" onclick="toggleStockColumn(event)">
+            <input type="checkbox" id="showStockCheckbox" checked />
+            <label for="showStockCheckbox">📦 Stock</label>
+          </div>
+
+          <!-- Low Stock Filter -->
+          <div class="stock-filter-box" id="stockFilterBox">
+            <button id="lowStockBtn" class="stock-filter-btn" onclick="toggleLowStockFilter()">
+              <i data-lucide="alert-circle" style="width:14px; height:14px;"></i> Low (&le;)
+            </button>
+            <input 
+              type="number" 
+              id="lowStockThreshold" 
+              class="stock-threshold-input" 
+              value="5" 
+              min="0" 
+              onchange="onThresholdChange()" 
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Brand Selector Tabs -->
+      <div class="brand-pills" id="brandPills"></div>
+    </div>
+
+    <!-- Responsive Table -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Phone Model / Code</th>
+            <th>Power</th>
+            <th class="dealer-rate-col">Dealer Rate</th>
+            <th>Retail Price</th>
+            <th class="stock-col">Stock</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr>
+            <td colspan="5">
+              <div class="state-box">
+                <div class="spinner"></div>
+                <p>Loading database from Google Sheets...</p>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const SHEET_ID = '1wPlL18Gdo49Zco8RUj6sR-NbcsrmgCgAzLlg9nVRgVg';
+    const GID = '656590321';
+    
+    // Paste your Google Apps Script Web App Deployment URL here:
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmZsTIM6LsFZGoCGr9fYrd58uYWR8VGJ-v7wpqw296O6dIzmKOLRBPa-CiK632c18W/exec";
+
+    let masterData = [];
+    let activeBrand = 'ALL';
+    let filterLowStockOnly = false;
+    let showDealerRate = true;
+    let showStock = true;
+    let stockMap = {};
+
+    function loadData() {
+      const script = document.createElement('script');
+      script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=responseHandler:handleGvizResponse&gid=${GID}`;
+      script.onerror = () => {
+        showError("Failed to fetch data. Ensure Google Sheet sharing is set to 'Anyone with the link can view'.");
+      };
+      document.body.appendChild(script);
+    }
+
+    window.handleGvizResponse = function(response) {
+      if (!response || !response.table || !response.table.rows) {
+        showError("No data found in Google Sheet.");
+        return;
+      }
+
+      const rows = response.table.rows;
+      masterData = [];
+      let currentBrand = "General";
+      const brandSet = new Set();
+
+      rows.forEach((r) => {
+        const c = r.c || [];
+        const val0 = (c[0] ? (c[0].v ?? c[0].f ?? '') : '').toString().trim();
+        const val1 = (c[1] ? (c[1].v ?? c[1].f ?? '') : '').toString().trim();
+        const val2 = (c[2] ? (c[2].v ?? c[2].f ?? '') : '').toString().trim();
+        const val3 = (c[3] ? (c[3].v ?? c[3].f ?? '') : '').toString().trim();
+        const val4 = (c[4] ? (c[4].v ?? c[4].f ?? '') : '').toString().trim();
+        const val5 = (c[5] ? (c[5].v ?? c[5].f ?? '') : '').toString().trim();
+        const val6 = (c[6] ? (c[6].v ?? c[6].f ?? '') : '').toString().trim();
+
+        if (!val0 && !val1 && !val2) return;
+        if (val0.includes('POLYMER BATTERY') || val0.includes('MOB -->') || val0.includes('S. NO.')) return;
+
+        // Detect Brand header
+        if (val0 !== '' && val1 === '' && val2 === '') {
+          currentBrand = val0;
+          brandSet.add(currentBrand);
+          return;
+        }
+
+        // Detect Model Row
+        if (val1 !== '' && val1.toUpperCase() !== 'MODEL') {
+          const itemKey = `${currentBrand}_${val1}_${val2}`.replace(/\s+/g, '_');
+          const rawStock = val6 !== '' ? parseInt(val6, 10) : 0;
+          stockMap[itemKey] = !isNaN(rawStock) ? rawStock : 0;
+
+          masterData.push({
+            id: itemKey,
+            brand: currentBrand,
+            model: val1,
+            code: val2 || '-',
+            power: val3 || '-',
+            rate: val4 && val4 !== '0' ? '₹' + val4 : '-',
+            price: val5 && val5 !== '0' ? '₹' + val5 : '-'
+          });
+        }
+      });
+
+      document.getElementById('totalModels').innerText = masterData.length;
+      updateGlobalStockCounters();
+
+      // Render Brand Tabs
+      const pillsContainer = document.getElementById('brandPills');
+      pillsContainer.innerHTML = `<div class="brand-pill active reset-pill" onclick="resetAllFilters(this)">All Brands (Clear)</div>`;
+      Array.from(brandSet).sort().forEach(brand => {
+        pillsContainer.innerHTML += `<div class="brand-pill" onclick="setBrand('${brand}', this)">${brand}</div>`;
+      });
+
+      applyFilter();
+    };
+
+    function resetAllFilters(element) {
+      activeBrand = 'ALL';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.brand-pill').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+      applyFilter();
+      showToast("Showing all models");
+    }
+
+    function setBrand(brand, element) {
+      activeBrand = brand;
+      document.querySelectorAll('.brand-pill').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+      applyFilter();
+    }
+
+    function toggleRateColumn(e) {
+      const checkbox = document.getElementById('showRateCheckbox');
+      if (e.target !== checkbox) checkbox.checked = !checkbox.checked;
+      showDealerRate = checkbox.checked;
+      document.querySelectorAll('.dealer-rate-col').forEach(el => {
+        el.classList.toggle('hidden', !showDealerRate);
+      });
+    }
+
+    function toggleStockColumn(e) {
+      const checkbox = document.getElementById('showStockCheckbox');
+      if (e.target !== checkbox) checkbox.checked = !checkbox.checked;
+      showStock = checkbox.checked;
+      
+      document.getElementById('stockFilterBox').classList.toggle('hidden', !showStock);
+      document.querySelectorAll('.stock-col').forEach(el => {
+        el.classList.toggle('hidden', !showStock);
+      });
+    }
+
+    function toggleLowStockFilter() {
+      filterLowStockOnly = !filterLowStockOnly;
+      document.getElementById('lowStockBtn').classList.toggle('active', filterLowStockOnly);
+      applyFilter();
+    }
+
+    function onThresholdChange() {
+      if (filterLowStockOnly) applyFilter();
+      updateGlobalStockCounters();
+    }
+
+    function changeStock(itemId, model, code, delta) {
+      const current = stockMap[itemId] || 0;
+      const updated = Math.max(0, current + delta);
+      stockMap[itemId] = updated;
+      updateGlobalStockCounters();
+
+      const el = document.getElementById(`stock-${itemId}`);
+      if (el) {
+        el.innerText = updated;
+        const threshold = parseInt(document.getElementById('lowStockThreshold').value, 10) || 5;
+        el.className = `stock-value ${updated <= threshold ? 'low' : 'good'}`;
+      }
+
+      if (filterLowStockOnly) applyFilter();
+
+      if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("YOUR_APPS_SCRIPT")) {
+        const scriptId = 'sync_' + Date.now();
+        const script = document.createElement('script');
+        script.id = scriptId;
+        const encodedModel = encodeURIComponent(model);
+        const encodedCode = encodeURIComponent(code);
+        
+        script.src = `${APPS_SCRIPT_URL}?model=${encodedModel}&code=${encodedCode}&stock=${updated}&callback=handleSheetWriteResponse`;
+        script.onload = () => { document.getElementById(scriptId)?.remove(); };
+        script.onerror = () => { document.getElementById(scriptId)?.remove(); };
+        document.body.appendChild(script);
+
+        showToast(`Syncing ${model} stock to ${updated}...`);
+      } else {
+        showToast(`Updated locally: ${updated}`);
+      }
+    }
+
+    window.handleSheetWriteResponse = function(res) {
+      if (res && res.status === "success") {
+        showToast(`✓ Google Sheet Updated: ${res.model} → ${res.stock}`);
+      } else if (res && res.status === "not_found") {
+        showToast(`⚠️ Model not found in Sheet`);
+      }
+    };
+
+    function updateGlobalStockCounters() {
+      const threshold = parseInt(document.getElementById('lowStockThreshold').value, 10) || 5;
+      let totalUnits = 0;
+      let lowUnits = 0;
+
+      masterData.forEach(item => {
+        const qty = stockMap[item.id] || 0;
+        totalUnits += qty;
+        if (qty <= threshold) lowUnits++;
+      });
+
+      document.getElementById('totalInventoryStock').innerText = totalUnits;
+      document.getElementById('lowStockCount').innerText = lowUnits;
+    }
+
+    function applyFilter() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const threshold = parseInt(document.getElementById('lowStockThreshold').value, 10) || 5;
+      
+      const filtered = masterData.filter(item => {
+        const matchesBrand = activeBrand === 'ALL' || item.brand === activeBrand;
+        const matchesQuery = !q || 
+          item.model.toLowerCase().includes(q) || 
+          item.code.toLowerCase().includes(q) || 
+          item.brand.toLowerCase().includes(q);
+        
+        const stockQty = stockMap[item.id] || 0;
+        const matchesLowStock = !filterLowStockOnly || stockQty <= threshold;
+
+        return matchesBrand && matchesQuery && matchesLowStock;
+      });
+
+      renderTable(filtered);
+    }
+
+    function renderTable(data) {
+      document.getElementById('matchingCount').innerText = data.length;
+      const tbody = document.getElementById('tableBody');
+      const threshold = parseInt(document.getElementById('lowStockThreshold').value, 10) || 5;
+      const hiddenRateClass = showDealerRate ? '' : 'hidden';
+      const hiddenStockClass = showStock ? '' : 'hidden';
+
+      if (data.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5">
+              <div class="state-box">
+                <i data-lucide="search-x" style="width:32px; height:32px; margin-bottom:8px;"></i>
+                <p>No models found.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      tbody.innerHTML = data.map(item => {
+        const stockQty = stockMap[item.id] || 0;
+        const isLow = stockQty <= threshold;
+        return `
+          <tr>
+            <td>
+              <span class="model-name">${item.model}</span>
+              <span class="code-badge" title="Click to copy" onclick="copyCode('${item.code}')">
+                ${item.code}
+              </span>
+            </td>
+            <td>${item.power} ${item.power !== '-' ? 'mAh' : ''}</td>
+            <td class="dealer-rate-col rate-tag ${hiddenRateClass}">${item.rate}</td>
+            <td class="price-tag">${item.price}</td>
+            <td class="stock-col ${hiddenStockClass}">
+              <div class="stock-control">
+                <button class="stock-btn sell" title="Sell 1" onclick="changeStock('${item.id}', '${item.model}', '${item.code}', -1)">-</button>
+                <span id="stock-${item.id}" class="stock-value ${isLow ? 'low' : 'good'}">${stockQty}</span>
+                <button class="stock-btn" title="Add 1" onclick="changeStock('${item.id}', '${item.model}', '${item.code}', 1)">+</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function copyCode(code) {
+      if (code && code !== '-') {
+        navigator.clipboard.writeText(code);
+        showToast(`Copied code: ${code}`);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2000);
+    }
+
+    function showError(msg) {
+      document.getElementById('tableBody').innerHTML = `
+        <tr>
+          <td colspan="5">
+            <div class="state-box">
+              <i data-lucide="alert-circle" style="width:36px; height:36px; color:#ef4444; margin-bottom:8px;"></i>
+              <p style="color:#f87171; font-weight:600;">${msg}</p>
+            </div>
+          </td>
+        </tr>
+      `;
+      lucide.createIcons();
+    }
+
+    loadData();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
